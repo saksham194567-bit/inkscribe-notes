@@ -150,3 +150,4 @@ export const removeNoteFromVault = (noteId) => {
     return [];
   }
 };
+

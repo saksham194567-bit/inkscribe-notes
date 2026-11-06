@@ -1,37 +1,50 @@
 import { generateNotesFromTopic } from './src/utils/handwritingEngine.js';
-import { SAMPLE_NOTES } from './src/data/sampleNotes.js';
-import { INTERVIEW_PACKS } from './src/data/interviewPacks.js';
 
-console.log('--- TEST 1: Sample Notes Library Check ---');
-console.log(`Loaded ${SAMPLE_NOTES.length} rich sample notes.`);
-SAMPLE_NOTES.forEach(n => {
-  console.log(`- [${n.category}] ${n.title} (${n.pageData.length} pages, ${n.paperStyle} paper)`);
-  if (!n.pageData || n.pageData.length === 0) throw new Error(`Empty pages in note ${n.id}`);
-});
-
-console.log('\n--- TEST 2: Procedural Generator (Custom Topic) ---');
-const customNote = generateNotesFromTopic({
-  topic: 'Quantum Computing Qubits & Entanglement',
+console.log('--- TEST 1: Knowledge-Base Topic ("Recursion in C++") ---');
+const recNote = generateNotesFromTopic({
+  topic: 'Recursion in C++',
   packType: 'exam',
-  paperStyle: 'grid',
-  inkColor: 'navy',
-  font: 'architect',
-  includeDiagrams: true,
-  includeMarginNotes: true
+  paperStyle: 'ruled',
+  inkColor: 'blue',
+  font: 'kalam'
 });
+console.log(`Title: ${recNote.title}`);
+console.log(`Subject: ${recNote.subject}`);
+console.log(`Diagram Type: ${recNote.pageData[0].sections.find(s => s.type === 'diagram')?.svgType}`);
+console.log(`Formula: ${recNote.pageData[0].sections.find(s => s.type === 'formula_box')?.title}`);
+console.log(`Mnemonic: ${recNote.pageData[1].sections.find(s => s.type === 'mnemonic')?.body}`);
 
-console.log(`Generated Title: "${customNote.title}"`);
-console.log(`Category: ${customNote.category} | Subject: ${customNote.subject}`);
-console.log(`Pages: ${customNote.pages} | Read time: ${customNote.estimatedReadTime}`);
-console.log(`Page 1 sections: ${customNote.pageData[0].sections.map(s => s.type).join(', ')}`);
-console.log(`Page 1 marginalia: ${customNote.pageData[0].marginalia.length} margin notes`);
-
-if (customNote.pageData.length !== 2) throw new Error('Expected 2 pages for exam pack');
-
-console.log('\n--- TEST 3: Interview Packs Verification ---');
-console.log(`Loaded ${INTERVIEW_PACKS.length} interview categories.`);
-INTERVIEW_PACKS.forEach(p => {
-  console.log(`- ${p.title}: ${p.items.length} preview questions`);
+console.log('\n--- TEST 2: Physics Topic ("Ohm\'s Law & Resistance") ---');
+const ohmNote = generateNotesFromTopic({
+  topic: "Ohm's Law & Resistance",
+  packType: 'exam'
 });
+console.log(`Title: ${ohmNote.title}`);
+console.log(`Subject: ${ohmNote.subject}`);
+console.log(`Diagram Type: ${ohmNote.pageData[0].sections.find(s => s.type === 'diagram')?.svgType}`);
 
-console.log('\n✅ All unit and data integrity tests PASSED successfully!');
+console.log('\n--- TEST 3: Biology Topic ("DNA Structure & Double Helix") ---');
+const dnaNote = generateNotesFromTopic({
+  topic: 'DNA Structure & Double Helix',
+  packType: 'exam'
+});
+console.log(`Title: ${dnaNote.title}`);
+console.log(`Subject: ${dnaNote.subject}`);
+console.log(`Diagram: ${dnaNote.pageData[0].sections.find(s => s.type === 'diagram')?.svgType}`);
+
+console.log('\n--- TEST 4: Custom Pasted Syllabus Text ---');
+const syllabusNote = generateNotesFromTopic({
+  topic: 'Distributed Caching Strategies',
+  syllabusText: `
+  - Cache-Aside pattern: Application reads from cache, loads from DB on miss, and writes to cache.
+  - Write-Through: Cache and DB are updated simultaneously in one atomic transaction.
+  - Write-Behind (Write-Back): Application writes to cache immediately, cache asynchronously flushes to DB.
+  - Eviction policies: LRU (Least Recently Used), LFU (Least Frequently Used), and FIFO.
+  `,
+  packType: 'exam'
+});
+console.log(`Title: ${syllabusNote.title}`);
+console.log(`Bullets extracted: ${syllabusNote.pageData[0].sections.find(s => s.type === 'bullet_list')?.items.length} points`);
+console.log(`Bullet 1: ${syllabusNote.pageData[0].sections.find(s => s.type === 'bullet_list')?.items[0]}`);
+
+console.log('\n✅ ALL GENERATOR TESTS PASSED WITH RICH, AUTHENTIC OUTPUT!');

@@ -166,3 +166,4 @@ npx netlify deploy --prod --dir=dist
 
 ### Option D: GitHub Pages
 Use `gh-pages` or GitHub Actions to deploy the `dist/` folder.
+

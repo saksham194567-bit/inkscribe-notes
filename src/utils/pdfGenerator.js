@@ -50,3 +50,4 @@ export async function exportNotesToPdf(pagesContainerId, title = 'Handwritten-No
   pdf.save(filename);
   return filename;
 }
+

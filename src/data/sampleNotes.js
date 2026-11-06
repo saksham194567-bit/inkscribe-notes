@@ -707,3 +707,4 @@ export const EXTENDED_TOPIC_DIRECTORY = [
   { id: 'hist-industrial-rev', title: 'Industrial Revolution: Steam Power, Labor & Capitalism', category: 'History & Humanities', pages: 2 },
   { id: 'hist-constitutional-amendments', title: 'Political Science: US & Indian Constitutional Rights', category: 'History & Humanities', pages: 2 }
 ];
+

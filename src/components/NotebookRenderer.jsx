@@ -439,6 +439,206 @@ function SvgDiagramRenderer({ svgType, inkColor }) {
         </svg>
       );
 
+    case 'circuit':
+      return (
+        <svg viewBox="0 0 460 160" className="w-full max-w-md h-auto" stroke={inkColor} fill="none" strokeWidth="2">
+          {/* DC Voltage Source */}
+          <line x1="80" y1="30" x2="80" y2="70" />
+          <line x1="65" y1="70" x2="95" y2="70" strokeWidth="3" />
+          <line x1="72" y1="80" x2="88" y2="80" strokeWidth="2" />
+          <line x1="65" y1="90" x2="95" y2="90" strokeWidth="3" />
+          <line x1="72" y1="100" x2="88" y2="100" strokeWidth="2" />
+          <line x1="80" y1="100" x2="80" y2="140" />
+          <text x="50" y="75" fill={inkColor} stroke="none" className="text-xs font-bold font-sans">V (+)</text>
+          <text x="50" y="105" fill={inkColor} stroke="none" className="text-xs font-bold font-sans">(-)</text>
+
+          {/* Top Wire & Current Arrow */}
+          <line x1="80" y1="30" x2="230" y2="30" />
+          <line x1="140" y1="25" x2="160" y2="30" />
+          <line x1="140" y1="35" x2="160" y2="30" />
+          <text x="145" y="20" fill="#2563eb" stroke="none" className="text-xs font-bold">I →</text>
+
+          {/* Resistor R1 */}
+          <path d="M 230,30 L 240,20 L 250,40 L 260,20 L 270,40 L 280,20 L 290,40 L 300,30" stroke="#dc2626" strokeWidth="2.5" />
+          <text x="250" y="15" fill="#dc2626" stroke="none" className="text-xs font-bold font-sans">R₁ (Load)</text>
+
+          <line x1="300" y1="30" x2="380" y2="30" />
+          <line x1="380" y1="30" x2="380" y2="140" />
+
+          {/* Bottom Resistor / Return Wire */}
+          <line x1="80" y1="140" x2="380" y2="140" />
+          <text x="210" y="155" fill="#15803d" stroke="none" className="text-xs font-bold font-sans">Ohm's Law: V = I · R  (KCL: ΣI = 0)</text>
+        </svg>
+      );
+
+    case 'flowchart':
+      return (
+        <svg viewBox="0 0 460 160" className="w-full max-w-md h-auto" stroke={inkColor} fill="none" strokeWidth="2">
+          {/* Start Oval */}
+          <rect x="30" y="60" width="75" height="35" rx="17" fill="#eff6ff" stroke="#2563eb" />
+          <text x="67" y="82" textAnchor="middle" fill="#1e40af" stroke="none" className="text-xs font-bold font-sans">Start</text>
+
+          {/* Arrow to Decision */}
+          <line x1="105" y1="77" x2="165" y2="77" />
+          <polygon points="165,77 155,73 155,81" fill={inkColor} />
+
+          {/* Decision Diamond */}
+          <polygon points="215,45 265,77 215,110 165,77" fill="#fef3c7" stroke="#d97706" />
+          <text x="215" y="81" textAnchor="middle" fill="#92400e" stroke="none" className="text-[11px] font-bold font-sans">Base Case?</text>
+
+          {/* Yes Branch (Right to Return) */}
+          <line x1="265" y1="77" x2="325" y2="77" />
+          <polygon points="325,77 315,73 315,81" fill={inkColor} />
+          <text x="285" y="70" fill="#16a34a" stroke="none" className="text-xs font-bold">Yes</text>
+          <rect x="325" y="60" width="85" height="35" rx="6" fill="#ecfdf5" stroke="#16a34a" />
+          <text x="367" y="82" textAnchor="middle" fill="#065f46" stroke="none" className="text-xs font-bold font-sans">Return 1</text>
+
+          {/* No Branch (Down to Recursive Call) */}
+          <line x1="215" y1="110" x2="215" y2="135" />
+          <polygon points="215,135 211,125 219,125" fill={inkColor} />
+          <text x="225" y="125" fill="#dc2626" stroke="none" className="text-xs font-bold">No</text>
+          <rect x="150" y="135" width="130" height="22" rx="4" fill="#fef2f2" stroke="#dc2626" />
+          <text x="215" y="150" textAnchor="middle" fill="#991b1b" stroke="none" className="text-[10px] font-bold font-sans">recurse(n - 1) * n</text>
+        </svg>
+      );
+
+    case 'dna':
+      return (
+        <svg viewBox="0 0 460 140" className="w-full max-w-md h-auto" stroke={inkColor} fill="none" strokeWidth="2">
+          {/* Double Helix Sinusoids */}
+          <path d="M 40,70 Q 90,20 140,70 Q 190,120 240,70 Q 290,20 340,70 Q 390,120 440,70" stroke="#2563eb" strokeWidth="2.5" />
+          <path d="M 40,70 Q 90,120 140,70 Q 190,20 240,70 Q 290,120 340,70 Q 390,20 440,70" stroke="#dc2626" strokeWidth="2.5" />
+          
+          {/* Base Pairs Rungs */}
+          <line x1="80" y1="36" x2="80" y2="104" stroke="#16a34a" strokeDasharray="3 2" />
+          <text x="80" y="73" textAnchor="middle" fill="#15803d" stroke="none" className="text-[10px] font-bold">A = T</text>
+
+          <line x1="140" y1="65" x2="140" y2="75" stroke="#ca8a04" strokeWidth="3" />
+
+          <line x1="190" y1="36" x2="190" y2="104" stroke="#7c3aed" strokeDasharray="3 2" />
+          <text x="190" y="73" textAnchor="middle" fill="#6d28d9" stroke="none" className="text-[10px] font-bold">G ≡ C</text>
+
+          <line x1="290" y1="36" x2="290" y2="104" stroke="#16a34a" strokeDasharray="3 2" />
+          <text x="290" y="73" textAnchor="middle" fill="#15803d" stroke="none" className="text-[10px] font-bold">A = T</text>
+
+          <text x="240" y="132" textAnchor="middle" fill={inkColor} stroke="none" className="text-xs font-bold font-sans">
+            5' → 3' Antiparanllel Phosphate-Sugar Backbone
+          </text>
+        </svg>
+      );
+
+    case 'atom':
+      return (
+        <svg viewBox="0 0 440 150" className="w-full max-w-md h-auto" stroke={inkColor} fill="none" strokeWidth="1.5">
+          {/* Center Nucleus */}
+          <circle cx="220" cy="75" r="14" fill="#fecdd3" stroke="#e11d48" strokeWidth="2" />
+          <text x="220" y="79" textAnchor="middle" fill="#9f1239" stroke="none" className="text-[10px] font-bold font-sans">p⁺/n⁰</text>
+
+          {/* Elliptical Electron Orbits */}
+          <ellipse cx="220" cy="75" rx="85" ry="30" stroke="#3b82f6" strokeDasharray="4 3" transform="rotate(-30 220 75)" />
+          <ellipse cx="220" cy="75" rx="85" ry="30" stroke="#3b82f6" strokeDasharray="4 3" transform="rotate(30 220 75)" />
+          <ellipse cx="220" cy="75" rx="85" ry="30" stroke="#3b82f6" strokeDasharray="4 3" transform="rotate(90 220 75)" />
+
+          {/* Electrons */}
+          <circle cx="150" cy="50" r="5" fill="#2563eb" stroke="none" />
+          <circle cx="290" cy="100" r="5" fill="#2563eb" stroke="none" />
+          <circle cx="220" cy="15" r="5" fill="#2563eb" stroke="none" />
+
+          <text x="220" y="145" textAnchor="middle" fill={inkColor} stroke="none" className="text-xs font-bold font-sans">
+            Bohr Atomic Model: Energy Shells n=1, 2, 3...
+          </text>
+        </svg>
+      );
+
+    case 'cell':
+      return (
+        <svg viewBox="0 0 440 140" className="w-full max-w-md h-auto" stroke={inkColor} fill="none" strokeWidth="2">
+          {/* Outer Cell Membrane */}
+          <rect x="50" y="20" width="340" height="95" rx="25" fill="#f0fdf4" stroke="#16a34a" />
+          <text x="65" y="38" fill="#15803d" stroke="none" className="text-[10px] font-bold font-sans">Plasma Membrane</text>
+
+          {/* Nucleus */}
+          <circle cx="160" cy="68" r="28" fill="#fef08a" stroke="#ca8a04" />
+          <circle cx="160" cy="68" r="10" fill="#ca8a04" stroke="none" />
+          <text x="160" y="108" textAnchor="middle" fill="#854d0e" stroke="none" className="text-[10px] font-bold font-sans">Nucleus (DNA)</text>
+
+          {/* Mitochondria */}
+          <ellipse cx="290" cy="55" rx="26" ry="14" fill="#fee2e2" stroke="#dc2626" />
+          <path d="M 272,55 Q 280,48 290,55 Q 300,62 308,55" stroke="#dc2626" />
+          <text x="290" y="82" textAnchor="middle" fill="#991b1b" stroke="none" className="text-[10px] font-bold font-sans">Mitochondria (ATP)</text>
+
+          <text x="220" y="130" textAnchor="middle" fill={inkColor} stroke="none" className="text-xs font-bold font-sans">
+            Eukaryotic Cell: Compartmentalized Organelles
+          </text>
+        </svg>
+      );
+
+    case 'timeline':
+      return (
+        <svg viewBox="0 0 460 140" className="w-full max-w-md h-auto" stroke={inkColor} fill="none" strokeWidth="2">
+          {/* Main timeline arrow */}
+          <line x1="40" y1="70" x2="420" y2="70" stroke="#3b82f6" strokeWidth="2.5" />
+          <polygon points="420,70 410,65 410,75" fill="#3b82f6" />
+
+          {/* Node 1 */}
+          <circle cx="80" cy="70" r="6" fill="#2563eb" />
+          <line x1="80" y1="70" x2="80" y2="40" stroke="#94a3b8" />
+          <text x="80" y="35" textAnchor="middle" fill="#1e40af" stroke="none" className="text-[10px] font-bold font-sans">Phase I: Origin</text>
+
+          {/* Node 2 */}
+          <circle cx="190" cy="70" r="6" fill="#f59e0b" />
+          <line x1="190" y1="70" x2="190" y2="100" stroke="#94a3b8" />
+          <text x="190" y="115" textAnchor="middle" fill="#b45309" stroke="none" className="text-[10px] font-bold font-sans">Phase II: Conflict</text>
+
+          {/* Node 3 */}
+          <circle cx="310" cy="70" r="6" fill="#10b981" />
+          <line x1="310" y1="70" x2="310" y2="40" stroke="#94a3b8" />
+          <text x="310" y="35" textAnchor="middle" fill="#047857" stroke="none" className="text-[10px] font-bold font-sans">Phase III: Treaty</text>
+
+          <text x="230" y="135" textAnchor="middle" fill={inkColor} stroke="none" className="text-xs font-bold font-sans">
+            Historical Progression & Causality Timeline
+          </text>
+        </svg>
+      );
+
+    case 'neural_net':
+      return (
+        <svg viewBox="0 0 440 150" className="w-full max-w-md h-auto" stroke={inkColor} fill="none" strokeWidth="1.5">
+          {/* Input Layer */}
+          <circle cx="70" cy="40" r="10" fill="#eff6ff" stroke="#2563eb" />
+          <circle cx="70" cy="75" r="10" fill="#eff6ff" stroke="#2563eb" />
+          <circle cx="70" cy="110" r="10" fill="#eff6ff" stroke="#2563eb" />
+          <text x="70" y="20" textAnchor="middle" fill="#1e40af" stroke="none" className="text-[10px] font-bold font-sans">Input x</text>
+
+          {/* Hidden Layer */}
+          <circle cx="220" cy="30" r="10" fill="#fef3c7" stroke="#d97706" />
+          <circle cx="220" cy="60" r="10" fill="#fef3c7" stroke="#d97706" />
+          <circle cx="220" cy="90" r="10" fill="#fef3c7" stroke="#d97706" />
+          <circle cx="220" cy="120" r="10" fill="#fef3c7" stroke="#d97706" />
+          <text x="220" y="15" textAnchor="middle" fill="#b45309" stroke="none" className="text-[10px] font-bold font-sans">Hidden (W·x + b)</text>
+
+          {/* Output Layer */}
+          <circle cx="370" cy="55" r="10" fill="#ecfdf5" stroke="#16a34a" />
+          <circle cx="370" cy="95" r="10" fill="#ecfdf5" stroke="#16a34a" />
+          <text x="370" y="35" textAnchor="middle" fill="#065f46" stroke="none" className="text-[10px] font-bold font-sans">Output ŷ</text>
+
+          {/* Interconnections */}
+          <line x1="80" y1="40" x2="210" y2="30" stroke="#cbd5e1" />
+          <line x1="80" y1="40" x2="210" y2="60" stroke="#cbd5e1" />
+          <line x1="80" y1="75" x2="210" y2="60" stroke="#cbd5e1" />
+          <line x1="80" y1="75" x2="210" y2="90" stroke="#cbd5e1" />
+          <line x1="80" y1="110" x2="210" y2="90" stroke="#cbd5e1" />
+          <line x1="80" y1="110" x2="210" y2="120" stroke="#cbd5e1" />
+
+          <line x1="230" y1="60" x2="360" y2="55" stroke="#cbd5e1" />
+          <line x1="230" y1="90" x2="360" y2="95" stroke="#cbd5e1" />
+
+          <text x="220" y="145" textAnchor="middle" fill={inkColor} stroke="none" className="text-xs font-bold font-sans">
+            Feedforward Network: Activation σ(z) & Backprop
+          </text>
+        </svg>
+      );
+
     case 'venn':
     default:
       return (
@@ -459,3 +659,4 @@ function SvgDiagramRenderer({ svgType, inkColor }) {
       );
   }
 }
+

@@ -39,3 +39,4 @@ export default function Toast({ message, type = 'info', onClose, duration = 3500
     </div>
   );
 }
+
