@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 transition-colors duration-200;
+  }
+}
+
+/* Notebook paper patterns */
+.paper-ruled {
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    #bfdbfe 31px,
+    #bfdbfe 32px
+  );
+  line-height: 32px;
+}
+
+.paper-parchment {
+  background-color: #fdfbf7;
+  background-image: 
+    radial-gradient(#eedbc5 10%, transparent 11%),
+    repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      #dcc6a0 31px,
+      #dcc6a0 32px
+    );
+  line-height: 32px;
+}
+
+.paper-grid {
+  background-color: #ffffff;
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+    linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+}
+
+.paper-dot {
+  background-color: #ffffff;
+  background-image: radial-gradient(#94a3b8 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.paper-plain {
+  background-color: #fdfbf7;
+}
+
+/* Highlighter effect */
+.highlight-yellow {
+  background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.5%, rgba(253, 224, 71, 0.65) 2.4%, rgba(253, 224, 71, 0.7) 5.8%, rgba(253, 224, 71, 0.6) 93%, rgba(253, 224, 71, 0) 98%);
+  padding: 2px 8px;
+  border-radius: 3px;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.highlight-green {
+  background: linear-gradient(104deg, rgba(187, 247, 208, 0) 0.5%, rgba(134, 239, 172, 0.6) 2.4%, rgba(134, 239, 172, 0.65) 93%, rgba(187, 247, 208, 0) 98%);
+  padding: 2px 8px;
+  border-radius: 3px;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.highlight-pink {
+  background: linear-gradient(104deg, rgba(252, 231, 243, 0) 0.5%, rgba(244, 114, 182, 0.45) 2.4%, rgba(244, 114, 182, 0.5) 93%, rgba(252, 231, 243, 0) 98%);
+  padding: 2px 8px;
+  border-radius: 3px;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Realistic handwriting jitter */
+.handwriting-tilt-1 {
+  transform: rotate(-0.5deg);
+}
+
+.handwriting-tilt-2 {
+  transform: rotate(0.6deg);
+}
+
+.handwriting-tilt-3 {
+  transform: rotate(-0.3deg);
+}
+
+/* Print styling */
+@media print {
+  body {
+    background: white !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: always;
+  }
+}
