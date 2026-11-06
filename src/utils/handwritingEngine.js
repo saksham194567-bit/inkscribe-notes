@@ -1,4 +1,4 @@
-import { SAMPLE_NOTES } from '../data/sampleNotes';
+import { SAMPLE_NOTES } from '../data/sampleNotes.js';
 
 // Procedural academic content generator that produces realistic handwritten note structures
 export function generateNotesFromTopic({
