@@ -36,7 +36,23 @@ export default function NoteStudio({
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationStep, setGenerationStep] = useState(0);
 
-  const selectedPack = STUDY_PACKS.find(p => p.id === packType) || STUDY_PACKS[1];
+  // Memoized study packs
+  const studyPacks = useMemo(() => STUDY_PACKS, []);
+
+  // Persist study pack selection
+  useEffect(() => {
+    localStorage.setItem('selectedPackType', packType);
+  }, [packType]);
+
+  // Load persisted pack type on mount
+  useEffect(() => {
+    const savedPack = localStorage.getItem('selectedPackType');
+    if (savedPack) {
+      setPackType(savedPack);
+    }
+  }, []);
+
+  const selectedPack = studyPacks.find(p => p.id === packType) || studyPacks[1];
   const requiredCredits = selectedPack.credits;
 
   const steps = [
@@ -55,6 +71,12 @@ export default function NoteStudio({
       return;
     }
 
+    // Ask for confirmation first
+    const proceed = window.confirm(
+      `Generate "${cleanTopic}" notes (${requiredCredits} credits deducted from your balance)?`
+    );
+    if (!proceed) return;
+
     if (creditBalance < requiredCredits) {
       if (showToast) showToast(`You need ${requiredCredits} credits to generate this pack (current: ${creditBalance}). Top up now!`, 'error');
       onOpenPricingModal && onOpenPricingModal();
@@ -64,22 +86,30 @@ export default function NoteStudio({
     setIsGenerating(true);
     setGenerationStep(0);
 
-    // Realistic step-by-step generation progression
+    // Step-by-step generation progression (faster)
     for (let i = 0; i < steps.length; i++) {
       setGenerationStep(i);
-      await new Promise(r => setTimeout(r, 450));
+      await new Promise(r => setTimeout(r, 150));
     }
 
-    const generatedNote = generateNotesFromTopic({
-      topic: cleanTopic,
-      syllabusText,
-      packType,
-      paperStyle,
-      inkColor,
-      font,
-      includeDiagrams,
-      includeMarginNotes
-    });
+    let generatedNote;
+    try {
+      generatedNote = generateNotesFromTopic({
+        topic: cleanTopic,
+        syllabusText,
+        packType,
+        paperStyle,
+        inkColor,
+        font,
+        includeDiagrams,
+        includeMarginNotes
+      });
+    } catch (err) {
+      setIsGenerating(false);
+      if (showToast) showToast('Failed to generate notes. Please try again.', 'error');
+      console.error('Generation error:', err);
+      return;
+    }
 
     setIsGenerating(false);
     onNoteGenerated && onNoteGenerated(generatedNote, requiredCredits);
@@ -141,6 +171,7 @@ export default function NoteStudio({
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="e.g., TCP/IP 3-Way Handshake, Photosynthesis Calvin Cycle, Maxwell's Equations..."
+              maxLength={100}
               disabled={isGenerating}
               className="w-full px-4 py-3.5 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
             />
@@ -197,7 +228,7 @@ export default function NoteStudio({
             2. Choose Note Format & Depth
           </label>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {STUDY_PACKS.map((pack) => (
+            {studyPacks.map((pack) => (
               <div
                 key={pack.id}
                 onClick={() => !isGenerating && setPackType(pack.id)}
@@ -206,6 +237,7 @@ export default function NoteStudio({
                     ? 'border-blue-600 bg-blue-50/60 dark:bg-blue-950/40 shadow-sm'
                     : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 bg-white dark:bg-slate-800'
                 }`}
+                aria-label={`Select ${pack.name} pack (${pack.credits} credits)`}
               >
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/60 px-2 py-0.5 rounded">
@@ -288,8 +320,9 @@ export default function NoteStudio({
                     inkColor === c.id ? 'scale-125 border-blue-600 shadow-md ring-2 ring-blue-300' : 'border-slate-300 dark:border-slate-600 opacity-80'
                   }`}
                   style={{ backgroundColor: c.colorHex }}
+                  aria-label={c.label}
                   title={c.name}
-                />
+                  />
               ))}
               <span className="text-xs font-medium text-slate-600 dark:text-slate-300 ml-1">
                 {INK_COLORS.find(c => c.id === inkColor)?.label}
