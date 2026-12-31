@@ -34,6 +34,24 @@ export default function App() {
     return localStorage.getItem('inkscribe_theme') === 'dark';
   });
 
+  // Track if current note is saved in vault
+  const [isNoteSaved, setIsNoteSaved] = useState(() => {
+    return savedNotes.some(n => n.id === currentNote?.id);
+  });
+
+  // Simple URL state routing
+  useEffect(() => {
+    const hash = window.location.hash.slice(1) || 'studio';
+    if (hash === 'studio') setActiveView('studio');
+    if (hash === 'samples') setActiveView('samples');
+    if (hash === 'vault') setActiveView('vault');
+  }, [activeView]);
+
+  // Sync URL hash when view changes
+  useEffect(() => {
+    window.location.hash = activeView;
+  }, [activeView]);
+
   // Apply dark mode class to document
   useEffect(() => {
     if (isDarkMode) {
@@ -49,10 +67,14 @@ export default function App() {
   useEffect(() => {
     setCreditBalance(getCreditBalance());
     setSavedNotes(getSavedNotes());
-  }, []);
+  }, [creditBalance, savedNotes]);
+
+  const [toastDuration, setToastDuration] = useState(5000);
 
   const showToast = (message, type = 'info') => {
     setToast({ message, type });
+    // Auto-dismiss after 5 seconds
+    setTimeout(() => setToast(null), toastDuration);
   };
 
   const handleNoteGenerated = (newNote, costCredits) => {
@@ -83,7 +105,15 @@ export default function App() {
   const handleSaveToVault = (noteToSave) => {
     const updated = saveNoteToVault(noteToSave);
     setSavedNotes(updated);
+    setIsNoteSaved(true);
     showToast(`Saved "${noteToSave.title}" to your Study Vault!`, 'success');
+  };
+
+  const handleRemoveFromVault = (noteId) => {
+    const updated = removeNoteFromVault(noteId);
+    setSavedNotes(updated);
+    setIsNoteSaved(false);
+    showToast('Note removed from vault.', 'info');
   };
 
   const handleRemoveFromVault = (noteId) => {
@@ -95,6 +125,8 @@ export default function App() {
   const handleOpenNoteFromVault = (note) => {
     setCurrentNote(note);
     setActiveView('studio');
+    // Update saved state when opening from vault
+    setIsNoteSaved(savedNotes.some(n => n.id === note.id));
     setTimeout(() => {
       const viewerEl = document.getElementById('note-viewer-anchor');
       if (viewerEl) {
@@ -205,7 +237,7 @@ export default function App() {
               <MultiPageViewer
                 note={currentNote}
                 onSaveVault={handleSaveToVault}
-                isSaved={isCurrentNoteSaved}
+                isSaved={isNoteSaved}
                 showToast={showToast}
               />
             </div>
