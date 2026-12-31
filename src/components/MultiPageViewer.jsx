@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import NotebookRenderer from './NotebookRenderer';
 import { 
   Download, Printer, Bookmark, Copy, Edit3, Eye, 
-  ChevronLeft, ChevronRight, ZoomIn, ZoomOut, Check, Palette, FileText, Share2 
+  ChevronLeft, ChevronRight, ZoomIn, ZoomOut, Check, Palette, FileText, Share2
 } from 'lucide-react';
 import { exportNotesToPdf } from '../utils/pdfGenerator';
 import { PAPER_STYLES, INK_COLORS, HANDWRITING_FONTS } from '../data/templates';
@@ -21,6 +21,7 @@ export default function MultiPageViewer({
   const [copied, setCopied] = useState(false);
 
   // Local style overrides allowing instant real-time tweaking
+  // Initialized from note props, synced on note change
   const [paperStyle, setPaperStyle] = useState(note.paperStyle || 'ruled');
   const [inkColor, setInkColor] = useState(note.inkColor || 'blue');
   const [font, setFont] = useState(note.font || 'kalam');
@@ -28,6 +29,13 @@ export default function MultiPageViewer({
 
   // Local state for editable note content
   const [pageData, setPageData] = useState(note.pageData || []);
+
+  // Sync local styles when note changes
+  useEffect(() => {
+    setPaperStyle(note.paperStyle || 'ruled');
+    setInkColor(note.inkColor || 'blue');
+    setFont(note.font || 'kalam');
+  }, [note]);
 
   const totalPages = pageData.length;
   const activePage = pageData[currentPageIndex] || pageData[0];
