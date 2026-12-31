@@ -116,12 +116,6 @@ export default function App() {
     showToast('Note removed from vault.', 'info');
   };
 
-  const handleRemoveFromVault = (noteId) => {
-    const updated = removeNoteFromVault(noteId);
-    setSavedNotes(updated);
-    showToast('Note removed from vault.', 'info');
-  };
-
   const handleOpenNoteFromVault = (note) => {
     setCurrentNote(note);
     setActiveView('studio');
